@@ -1,13 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import header from "../../public/images/ambassador/header.webp";
-import desktop from "../../public/images/job/desktop.png";
-import play from "../../public/images/ambassador/play.png";
-import up_right from "../../public/images/ambassador/up_right.png";
+import header_mobile from "../../public/images/ambassador/header_mobile.png";
 import Image from "next/image";
-import { Button } from "@mui/material";
-import RadioButtonUncheckedOutlinedIcon from "@mui/icons-material/RadioButtonUncheckedOutlined";
-import { useRouter } from "next/router";
-import { formatDate1 } from "@/helpers";
 import { useDispatch, useSelector } from "react-redux";
 import { postJobApplyorContactRequest } from "@/actions/job";
 
@@ -20,7 +14,7 @@ function JobDetail({ data }) {
   };
   return (
     <div className="relative w-full">
-      <div className="relative bg-white">
+      <div className="relative bg-white sm:block hidden">
         <div className="absolute container-custom justify-center flex flex-col h-full gap-2 sm:gap-4 lg:gap-8 z-10 w-[55%]">
           <div className="font-montserrat_alternates font-semibold flex flex-col ">
             <div className="text-xl sm:text-3xl lg:text-[50px] xl:text-[60px] 3xl:text-[80px] text-[#183B56]" style={{ lineHeight: 1.1 }}>
@@ -79,6 +73,24 @@ function JobDetail({ data }) {
           />
         </div>
       </div>
+      <div className="relative bg-white block sm:hidden">
+        <Image
+          src={header_mobile}
+          alt={"back"}
+          className="cursor-pointer rounded-lg min-h-[250px] h-screen"
+          layout="responsive"
+          width={200}
+          height={200}
+        />
+        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2">
+          <div
+            className="text-white bg-[#8CC63E] text-base font-semibold rounded-full px-4 py-4 w-fit flex items-center justify-center cursor-pointer whitespace-nowrap"
+            style={{ lineHeight: '1rem' }}>
+            VIEW SERVICES
+          </div>
+        </div>
+      </div>
+
       {/* <div className="h-[2px] w-full bg-[#DDDDDD] my-8"></div> */}
       <div className="container-custom py-8 sm:py-12 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
