@@ -74,7 +74,7 @@ function JobDetail({ data, jobs }) {
                   variant="contained"
                   className="text-xs border-2 border-bg-[#C7C7C7] text-sm lg:text-base py-2 lg:px-2 2xl:px-4 bg-[#F3F3F3] font-montserrat"
                   onClick={() => postJob("apply")}
-                  style={{ textTransform: 'none' }}
+                  style={{ textTransform: 'none', backgroundColor: '#F3F3F3' }}
                 >
                   <div className="text-black font-semibold">Detail</div>
                 </Button>
@@ -82,7 +82,7 @@ function JobDetail({ data, jobs }) {
                   variant="contained"
                   className="text-xs border-2 border-bg-[#C7C7C7] sm:text-base py-2 lg:px-3  px-4 bg-[#F3F3F3] font-montserrat"
                   onClick={() => postJob("apply")}
-                  style={{ textTransform: 'none' }}
+                  style={{ textTransform: 'none', backgroundColor: '#F3F3F3' }}
                 >
                   <div className="text-black font-semibold">Apply Now</div>
                 </Button>
@@ -165,7 +165,7 @@ function JobDetail({ data, jobs }) {
               variant="contained"
               className="text-xs sm:text-base py-2 px-4 bg-[#C3F72E]"
               onClick={() => postJob("apply")}
-              style={{ textTransform: 'none' }}
+              style={{ textTransform: 'none', backgroundColor: '#C3F72E' }}
             >
               <div className="text-black font-semibold ">Apply Now</div>
             </Button>
