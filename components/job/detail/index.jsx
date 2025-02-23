@@ -167,7 +167,7 @@ function JobDetail({ data, jobs }) {
               onClick={() => postJob("apply")}
               style={{ textTransform: 'none' }}
             >
-              <div className="text-black font-semibold">Apply Now</div>
+              <div className="text-black font-semibold ">Apply Now</div>
             </Button>
 
             <div className="cursor-pointer">

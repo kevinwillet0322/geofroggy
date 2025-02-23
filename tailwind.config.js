@@ -98,6 +98,10 @@ module.exports = {
       borderRadius: {
         "4xl": "40px", // Example custom border-radius
       },
+      safelist: [
+        "bg-[#C3F72E]",
+        "bg-[#F3F3F3]"
+      ],
     },
   },
   plugins: [],
