@@ -59,6 +59,7 @@ export const CulturalHeritage = ({ }) => {
             backgroundColor={"#195883"}
             borderColor={"#195883"}
             color1="white"
+            onClick={() => router.push(`/celebrate-culture`)}
           />
         </div>
       </div>

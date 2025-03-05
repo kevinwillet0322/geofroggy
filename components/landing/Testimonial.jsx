@@ -10,6 +10,7 @@ import LandingReadMoreButton from "../reusable/LandingReadMoreButton";
 const TestimonialCarousel = ({ testimonial }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [tmpTestimonial, setTmpTestmonial] = useState([])
+  const router = useRouter();
   const length = testimonial.length
 
   const handleNext = () => {
@@ -234,6 +235,7 @@ const TestimonialCarousel = ({ testimonial }) => {
           title={"View All"}
           backgroundColor={"#E9E9E9"}
           color1="black"
+          onClick={() => router.push(`/testimonial`)}
         />
       </div>
 

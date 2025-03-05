@@ -5,6 +5,7 @@ import aboutReducer from "./aboutReducer";
 import faqReducer from "./faqReducer";
 import donateReducer from "./donateReducer";
 import contactReducer from "./contactReducer";
+import celebrateCultureReducer from "./celebrateCultureReducer";
 import jobReducer from "./jobReducer";
 import newsReducer from "./newsReducer";
 import sponsorReducer from "./sponsorReducer";
@@ -20,5 +21,6 @@ export default combineReducers({
   news: newsReducer,
   user: userReducer,
   sponsor: sponsorReducer,
-  advertise: advertiseReducer
+  advertise: advertiseReducer,
+  cultures: celebrateCultureReducer
 });

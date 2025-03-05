@@ -19,14 +19,15 @@ function MediaViewButton({
         borderColor: borderColor,
         borderWidth: 2,
       }}
+      onClick={onClick}
     >
       <div className="font-medium text-sm">
         {title}
       </div>
       {icon && <div
         className=""
-        // style={{ color: backgroundColor2 }}
-        onClick={onClick}
+      // style={{ color: backgroundColor2 }}
+
       >
         <FiArrowRight color={color2} size={20} />
         {/* <Image src={Arrow} width={20} height={20} /> */}

@@ -15,8 +15,7 @@ export default function Home() {
   useEffect(() => {
     dispatch(fetchJobDetailRequest(slug));
     dispatch(
-      fetchJobResultsRequest(
-      )
+      fetchJobResultsRequest()
     )
   }, [dispatch]);
 

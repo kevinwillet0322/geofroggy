@@ -342,3 +342,17 @@ img#logo {
   background-position: center;
   background-repeat: no-repeat;
 }
+
+/* Default (inactive) dot */
+.slick-dots li button:before {
+  font-size: 12px !important;
+  color: gray !important;
+  opacity: 0.6 !important;
+}
+
+/* Active dot */
+.slick-dots li.slick-active button:before {
+  font-size: 16px !important; /* Bigger size for active dot */
+  color: #a5f632 !important; /* Highlight active dot */
+  opacity: 1 !important;
+}

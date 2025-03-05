@@ -258,3 +258,9 @@ export const fetchLandingAboutusData = async () => {
   );
   return res.data;
 };
+export const fetchCelebrateCulturesData = async () => {
+  const res = await axios.get(
+    `https://geofroggy.com/wp-json/gfrog/v1/home/about-us`
+  );
+  return res.data;
+};
