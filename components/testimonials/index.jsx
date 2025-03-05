@@ -13,7 +13,7 @@ import thumbnail6 from "../../public/images/testimonials/testimonial_thumbnail6.
 import thumbnail7 from "../../public/images/testimonials/testimonial_thumbnail7.png";
 import background1 from "../../public/images/testimonials/testimonial1.jpg";
 import background2 from "../../public/images/testimonials/testimonial2.jpg";
-import background3 from "../../public/images/testimonials/testimonial3.jpg";
+import background3 from "../../public/images/testimonials/testimonial3.JPG";
 import background4 from "../../public/images/testimonials/testimonial4.jpg";
 import background5 from "../../public/images/testimonials/testimonial5.jpg";
 import background6 from "../../public/images/testimonials/testimonial6.jpg";
