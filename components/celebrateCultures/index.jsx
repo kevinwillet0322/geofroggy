@@ -1,89 +1,130 @@
 import React from 'react';
 import Image from 'next/image';
 import { Globe, Home } from 'lucide-react';
-import froggy from '../../public/images/froggy.png';
-import joinImage from '../../public/images/join.jpg';
-import JoinForm from './Form';
+import advert from '../../public/images/culture/advert.png';
+import photoby from '../../public/images/culture/photoby.png';
+import CelebrateReadMoreButton from "../reusable/CelebrateReadMoreButton";
 
-function Info() {
+function Info({ data }) {
   return (
-    <div className="w-full flex justify-center bg-gradient-to-br from-[#F9F8FF] via-[#EAF4FF] to-[#F9F8FF] pt-12">
-      <div className='flex justify-between max-h-[1440px]'>
-        {/* Left Section with Gradient Background */}
-        <div className="relative w-full lg:w-[40%] flex flex-col justify-center items-start lg:pl-8">
+    <div>
+      <div className="w-screen h-auto mb-16  font-montserrat">
+        <Image
+          src={advert}
+          width={1920}  // Set a high width to ensure full-screen scaling
+          height={1080} // Maintain aspect ratio
+          className="w-full h-auto object-cover min-h-64"
+          priority={true}
+          alt="Cultural Heritage Icon"
+        />
+      </div>
+      <div className='px-8 sm:px-24 lg:px-48 2xl:px-64 flex flex-col gap-4 '>
+        {data.map(item =>
+          <div>
+            <div className='relative'>
+              <Image
+                src={item.photo}
+                width={1920}  // Set a high width to ensure full-screen scaling
+                height={1080} // Maintain aspect ratio
+                className="w-full h-auto object-cover mb-2"
+                priority={true}
+                alt="Cultural Heritage Icon"
+              />
+              <div className='absolute bottom-2 sm:bottom-4 lg:bottom-8 -left-4 sm:-left-8 p-4 bg-no-repeat bg-contain bg-left'
+                style={{
+                  backgroundImage: "url('/images/culture/photoby.png')",
+                  backgroundSize: "contain", // Ensures the image keeps its original size
+                  backgroundRepeat: "no-repeat",
+                  backgroundPosition: "left center",
+                  width: "auto",
+                  height: "auto",
+                  minWidth: "180px",  // Adjust based on actual image size
+                  minHeight: "30px",  // Adjust based on actual image size
+                }}>
+                <div className='flex gap-2 sm:gap-4 items-center'>
+                  <svg width="32" height="32" viewBox="0 0 32 32" className="sm:h-auto h-4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M30.6666 25.3333C30.6666 26.0406 30.3857 26.7189 29.8856 27.219C29.3855 27.719 28.7072 28 28 28H3.99998C3.29274 28 2.61446 27.719 2.11436 27.219C1.61426 26.7189 1.33331 26.0406 1.33331 25.3333V10.6667C1.33331 9.95942 1.61426 9.28115 2.11436 8.78105C2.61446 8.28095 3.29274 8 3.99998 8H9.33331L12 4H20L22.6666 8H28C28.7072 8 29.3855 8.28095 29.8856 8.78105C30.3857 9.28115 30.6666 9.95942 30.6666 10.6667V25.3333Z" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M16 22.6667C18.9455 22.6667 21.3334 20.2789 21.3334 17.3333C21.3334 14.3878 18.9455 12 16 12C13.0545 12 10.6667 14.3878 10.6667 17.3333C10.6667 20.2789 13.0545 22.6667 16 22.6667Z" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <div className='sm:text-base text-xs'>PHOTO BY</div>
+                  <div className='underline underline-offset-1 sm:text-base text-xs'>{item['photo-by']}</div>
+                </div>
+              </div>
 
-          {/* Top-left Logo */}
-          <div className="mb-4">
-            <Image src={froggy} alt="Froggy Icon" width={50} height={50} />
-          </div>
+            </div>
 
-          {/* JoinForm Component */}
-          <JoinForm />
-        </div>
-
-        {/* Right Section with White Background */}
-        <div className="relative hidden lg:flex w-[60%] px-16 pt-20 pb-12">
-          {/* Decorative Dots Pattern */}
-          <div
-            className="absolute top-8 left-0 w-56 h-28 opacity-30"
-            style={{
-              backgroundImage: 'radial-gradient(circle, #D8B4FE 5px, transparent 5px)', // Larger dots
-              backgroundSize: '24px 24px', // Increased spacing to match the design
-            }}
-          />
-          <div className='flex bg-white flex-col justify-center px-12 py-10 z-10 rounded-2xl'>
-
-            {/* Image Container */}
-            <div className="w-full relative aspect-[2/1] max-w-3xl">
-              <div className="absolute inset-0 bg-white rounded-[32px] shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
-                <Image
-                  src={joinImage}
-                  alt="Join Us Visual"
-                  fill
-                  priority
-                  className="rounded-[32px] object-cover"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                />
+            <div className='px-4 flex flex-col gap-4'>
+              <div className='flex gap-4'>
+                <div className='flex gap-1'>
+                  <svg width="20" height="23" viewBox="0 0 20 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17 3.12134H3C1.89543 3.12134 1 4.01677 1 5.12134V19.1213C1 20.2259 1.89543 21.1213 3 21.1213H17C18.1046 21.1213 19 20.2259 19 19.1213V5.12134C19 4.01677 18.1046 3.12134 17 3.12134Z" stroke="#878787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M14 1.12134V5.12134" stroke="#878787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M6 1.12134V5.12134" stroke="#878787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M1 9.12134H19" stroke="#878787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <div>{item.date}</div>
+                </div>
+                <div className='flex gap-1'>
+                  <svg width="23" height="23" viewBox="0 0 23 23" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 3.12134H3C2.46957 3.12134 1.96086 3.33205 1.58579 3.70712C1.21071 4.0822 1 4.5909 1 5.12134V19.1213C1 19.6518 1.21071 20.1605 1.58579 20.5356C1.96086 20.9106 2.46957 21.1213 3 21.1213H17C17.5304 21.1213 18.0391 20.9106 18.4142 20.5356C18.7893 20.1605 19 19.6518 19 19.1213V12.1213" stroke="#878787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M17.5 1.62132C17.8978 1.2235 18.4374 1 19 1C19.5626 1 20.1022 1.2235 20.5 1.62132C20.8978 2.01915 21.1213 2.55871 21.1213 3.12132C21.1213 3.68393 20.8978 4.2235 20.5 4.62132L11 14.1213L7 15.1213L8 11.1213L17.5 1.62132Z" stroke="#878787" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <div>{item['posted-by']}</div>
+                </div>
+              </div>
+              <div className='text-lg sm:text-2xl lg:text-4xl font-[1000]'>
+                {item.title}
+              </div>
+              <div className='sm:text-base text-sm font-montserrat'>
+                {item.excerpt}
+              </div>
+              <div className='flex sm:flex-row flex-col sm:gap-0 gap-2 justify-between items-center'>
+                <div>
+                  <CelebrateReadMoreButton
+                    title={"READ MORE"}
+                    backgroundColor={"#A5F632"}
+                    borderColor={"#A5F632"}
+                    color1="black"
+                    onClick={() => router.push(`/celebrate-culture`)}
+                  />
+                </div>
+                <div className='flex sm:gap-1 lg:gap-2'>
+                  <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" className="cursor-pointer lg:h-auto sm:h-10 h-8" onClick={() => {
+                    window.open(item.facebook)
+                  }}>
+                    <rect opacity="0.25" x="0.70632" y="0.70632" width="53.6803" height="53.6803" rx="26.8401" stroke="black" stroke-width="1.41264" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M24.7929 38.1413V27.5456H22.6023V23.8942H24.7929V21.7019C24.7929 18.723 26.0299 16.9517 29.5443 16.9517H32.4701V20.6035H30.6412C29.2732 20.6035 29.1827 21.1138 29.1827 22.0662L29.1777 23.8938H32.4908L32.1031 27.5452H29.1777V38.1413H24.7929Z" fill="black" />
+                  </svg>
+                  <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" className="cursor-pointer lg:h-auto sm:h-10 h-8" onClick={() => {
+                    window.open(item.linkedin)
+                  }}>
+                    <rect opacity="0.25" x="1.57619" y="0.70632" width="53.6803" height="53.6803" rx="26.8401" stroke="black" stroke-width="1.41264" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M23.4722 36.7286H19.2343V24.0149H23.4722V36.7286Z" fill="black" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M21.3406 21.1896H21.3165C20.0519 21.1896 19.2343 20.2474 19.2343 19.0699C19.2343 17.8675 20.0768 16.9517 21.3654 16.9517C22.6541 16.9517 23.4477 17.8675 23.4722 19.0699C23.4722 20.2474 22.6541 21.1896 21.3406 21.1896Z" fill="black" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M39.0111 36.7283H34.8467V30.0827C34.8467 28.4134 34.2441 27.2744 32.7365 27.2744C31.5859 27.2744 30.9006 28.0423 30.5997 28.7839C30.4896 29.0497 30.4625 29.4201 30.4625 29.7913V36.7286H26.2975C26.2975 36.7286 26.3524 25.4725 26.2975 24.3069H30.4625V26.0663C31.0153 25.2206 32.0052 24.0149 34.2163 24.0149C36.9567 24.0149 39.0112 25.7907 39.0112 29.6061L39.0111 36.7283Z" fill="black" />
+                  </svg>
+                  <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" className="cursor-pointer lg:h-auto sm:h-10 h-8" onClick={() => {
+                    window.open(item.twitter)
+                  }}>
+                    <rect opacity="0.25" x="1.44607" y="0.70632" width="53.6803" height="53.6803" rx="26.8401" stroke="black" stroke-width="1.41264" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M28.0209 23.9105L28.0607 24.5826L27.3973 24.5003C24.9823 24.1848 22.8725 23.115 21.0811 21.3181L20.2053 20.4265L19.9798 21.0849C19.5021 22.5526 19.8073 24.1025 20.8025 25.145C21.3332 25.7211 21.2138 25.8034 20.2982 25.4605C19.9798 25.3507 19.7011 25.2684 19.6746 25.3096C19.5817 25.4056 19.9002 26.6538 20.1523 27.1476C20.4973 27.8334 21.2005 28.5055 21.9702 28.9033L22.6203 29.2188L21.8507 29.2325C21.1077 29.2325 21.0811 29.2462 21.1607 29.5343C21.4261 30.4258 22.4744 31.3723 23.6421 31.7838L24.4648 32.0718L23.7482 32.5107C22.6867 33.1417 21.4394 33.4983 20.1921 33.5258C19.595 33.5395 19.104 33.5943 19.104 33.6355C19.104 33.7727 20.7228 34.5408 21.665 34.8425C24.4913 35.7341 27.8484 35.35 30.3696 33.8275C32.1609 32.7439 33.9523 30.5904 34.7882 28.5055C35.2394 27.3945 35.6905 25.3645 35.6905 24.3906C35.6905 23.7596 35.7303 23.6773 36.4734 22.9229C36.9113 22.484 37.3227 22.0039 37.4023 21.8668C37.535 21.6061 37.5217 21.6061 36.845 21.8393C35.7171 22.2508 35.5578 22.196 36.1152 21.5787C36.5265 21.1398 37.0175 20.3442 37.0175 20.111C37.0175 20.0699 36.8184 20.1385 36.5928 20.2619C36.354 20.3991 35.8232 20.6048 35.4252 20.7283L34.7086 20.9615L34.0584 20.5088C33.7002 20.2619 33.1959 19.9876 32.9305 19.9053C32.2538 19.7133 31.2188 19.7407 30.6084 19.9602C28.9498 20.5774 27.9015 22.1685 28.0209 23.9105Z" fill="black" />
+                  </svg>
+                  <CelebrateReadMoreButton
+                    title={"SHARE"}
+                    backgroundColor={"#000000"}
+                    borderColor={"#000000"}
+                    color1="white"
+                    onClick={() => router.push(`/celebrate-culture`)}
+                  />
+                </div>
               </div>
             </div>
 
-            {/* Content Below Image */}
-            <div className="text-center space-y-4 max-w-xl mt-8 px-6">
-              <h2 className="text-[44px] font-bold text-gray-800">
-                Our Winder, Your World
-              </h2>
-              <p className="text-gray-600 text-lg">
-                A diverse community of groups coming together to express the geography and diversity of the world
-              </p>
-
-              {/* Feature Points */}
-              <div className="flex flex-col space-y-4 mt-6">
-                <div className="flex items-center justify-center space-x-3 bg-[#1B4E7C] text-white py-3 px-6 rounded-full">
-                  <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16.4307 7.42188C15.7227 3.06152 14.0527 0 12.1094 0C10.166 0 8.49609 3.06152 7.78809 7.42188H16.4307ZM7.42188 12.1094C7.42188 13.1934 7.48047 14.2334 7.58301 15.2344H16.6309C16.7334 14.2334 16.792 13.1934 16.792 12.1094C16.792 11.0254 16.7334 9.98535 16.6309 8.98438H7.58301C7.48047 9.98535 7.42188 11.0254 7.42188 12.1094ZM23.2764 7.42188C21.8799 4.10645 19.0527 1.54297 15.5615 0.507812C16.7529 2.1582 17.5732 4.64355 18.0029 7.42188H23.2764ZM8.65234 0.507812C5.16602 1.54297 2.33398 4.10645 0.942383 7.42188H6.21582C6.64062 4.64355 7.46094 2.1582 8.65234 0.507812ZM23.7988 8.98438H18.1982C18.3008 10.0098 18.3594 11.0596 18.3594 12.1094C18.3594 13.1592 18.3008 14.209 18.1982 15.2344H23.7939C24.0625 14.2334 24.2139 13.1934 24.2139 12.1094C24.2139 11.0254 24.0625 9.98535 23.7988 8.98438ZM5.85938 12.1094C5.85938 11.0596 5.91797 10.0098 6.02051 8.98438H0.419922C0.15625 9.98535 0 11.0254 0 12.1094C0 13.1934 0.15625 14.2334 0.419922 15.2344H6.01562C5.91797 14.209 5.85938 13.1592 5.85938 12.1094ZM7.78809 16.7969C8.49609 21.1572 10.166 24.2188 12.1094 24.2188C14.0527 24.2188 15.7227 21.1572 16.4307 16.7969H7.78809ZM15.5664 23.7109C19.0527 22.6758 21.8848 20.1123 23.2812 16.7969H18.0078C17.5781 19.5752 16.7578 22.0605 15.5664 23.7109ZM0.942383 16.7969C2.33887 20.1123 5.16602 22.6758 8.65723 23.7109C7.46582 22.0605 6.64551 19.5752 6.21582 16.7969H0.942383Z" fill="white" />
-                  </svg>
-                  <span>100% remote and online community worldwide</span>
-                </div>
-                <div className="flex items-center justify-center space-x-3 bg-[#1B4E7C] text-white py-3 px-6 rounded-full">
-                  <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M23.4765 17.3395L19.368 15.1375V24.22H23.6047C23.9391 24.22 24.21 23.8813 24.21 23.4631V18.7307C24.21 18.4345 24.1405 18.1448 24.0101 17.8975C23.8797 17.6502 23.6942 17.4562 23.4765 17.3395ZM0 18.7307V23.4631C0 23.8813 0.270849 24.22 0.60525 24.22H4.842V15.1375L0.733487 17.3395C0.515789 17.4562 0.330258 17.6502 0.19988 17.8975C0.0695016 18.1448 5.00847e-06 18.4345 0 18.7307ZM17.5697 11.6691L15.7365 10.2934V4.85478C15.7365 4.45317 15.609 4.06858 15.3817 3.78428L12.5328 0.221742C12.2964 -0.0739139 11.9132 -0.0739139 11.6772 0.221742L8.82833 3.78428C8.60136 4.0681 8.4735 4.45317 8.4735 4.85478V10.2934L6.64035 11.6691C6.46107 11.8035 6.31269 11.9938 6.20967 12.2212C6.10665 12.4487 6.0525 12.7057 6.0525 12.9671V24.22H9.684V19.6787C9.684 18.0065 10.7682 16.6512 12.105 16.6512C13.4418 16.6512 14.526 18.0065 14.526 19.6787V24.22H18.1575V12.9671C18.1575 12.4354 17.9343 11.9425 17.5697 11.6691Z" fill="white" />
-                  </svg>
-                  <span>Discover new places and possibilities from home</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            className="absolute bottom-8 right-4 w-56 h-28 opacity-30"
-            style={{
-              backgroundImage: 'radial-gradient(circle, #D8B4FE 5px, transparent 5px)', // Larger dots
-              backgroundSize: '24px 24px', // Increased spacing to match the design
-            }}
-          />
-        </div>
+          </div>)}
+        <hr />
       </div>
     </div>
+
   );
 }
 

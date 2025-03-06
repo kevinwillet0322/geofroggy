@@ -258,9 +258,15 @@ export const fetchLandingAboutusData = async () => {
   );
   return res.data;
 };
-export const fetchCelebrateCulturesData = async () => {
+export const fetchCelebrateCulturesData = async (page_no = 1) => {
   const res = await axios.get(
-    `https://geofroggy.com/wp-json/gfrog/v1/home/about-us`
+    `https://geofroggy.com/wp-json/gfrog/v1/celebrate-culture/posts?page_no=${page_no}`
+  );
+  return res.data;
+};
+export const fetchCelebrateCultureData = async (index) => {
+  const res = await axios.get(
+    `https://geofroggy.com/wp-json/gfrog/v1/celebrate-culture-single/${index}`
   );
   return res.data;
 };
