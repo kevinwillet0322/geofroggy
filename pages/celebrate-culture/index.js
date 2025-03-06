@@ -6,16 +6,10 @@ import { fetchCelebrateCulturesRequest } from '@/actions/celebrateculture';
 const CelebrateCulutures = dynamic(() => import('@/components/celebrateCultures'));
 
 export default function Home() {
-  const data = useSelector((state) => state.cultures.cultures);
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    dispatch(fetchCelebrateCulturesRequest());
-  }, [dispatch]);
 
   return (
     <div className="mx-auto font-lexend">
-      <CelebrateCulutures data={data} />
+      <CelebrateCulutures />
     </div>
   );
 }

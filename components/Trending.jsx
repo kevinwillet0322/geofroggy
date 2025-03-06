@@ -4,7 +4,7 @@ import { fetchTrendsRequest } from "@/actions/news";
 import rightIcon from "../public/images/news/chevron-right-normal.png";
 import Image from "next/image";
 
-function Trending({}) {
+function Trending({ }) {
   const trends = useSelector((state) => state.news.trends);
   const dispatch = useDispatch();
 

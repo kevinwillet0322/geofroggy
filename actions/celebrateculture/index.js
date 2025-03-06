@@ -7,8 +7,9 @@ import {
   FETCH_CELEBRATE_CULTURE_FAILURE,
 } from "../types";
 
-export const fetchCelebrateCulturesRequest = () => ({
-  type: FETCH_CELEBRATE_CULTURES_REQUEST
+export const fetchCelebrateCulturesRequest = (page) => ({
+  type: FETCH_CELEBRATE_CULTURES_REQUEST,
+  payload: page
 });
 
 export const fetchCelebrateCulturesSuccess = (data) => ({

@@ -9,9 +9,9 @@ import {
 import { FETCH_CELEBRATE_CULTURES_REQUEST, FETCH_CELEBRATE_CULTURE_REQUEST } from "../../actions/types";
 import { fetchCelebrateCulturesData, fetchCelebrateCultureData } from "../../api"; // Assuming you have an API module to handle your requests
 
-function* fetchCelebrateCultures() {
+function* fetchCelebrateCultures(action) {
   try {
-    const response = yield call(fetchCelebrateCulturesData);
+    const response = yield call(() => fetchCelebrateCulturesData(action.payload));
     yield put(fetchCelebrateCulturesSuccess(response));
   } catch (error) {
     yield put(fetchCelebrateCulturesFailure(error.message));

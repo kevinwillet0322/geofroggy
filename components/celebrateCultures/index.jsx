@@ -1,11 +1,43 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Globe, Home } from 'lucide-react';
 import advert from '../../public/images/culture/advert.png';
-import photoby from '../../public/images/culture/photoby.png';
 import CelebrateReadMoreButton from "../reusable/CelebrateReadMoreButton";
+import { useInView } from "react-intersection-observer";
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchCelebrateCulturesRequest } from '@/actions/celebrateculture';
 
-function Info({ data }) {
+function Info({ }) {
+  const [posts, setPosts] = useState([]);
+  const { ref, inView } = useInView({ threshold: 1 });
+  const [hasMore, setHasMore] = useState(true);
+  const [page, setPage] = useState(1);
+  const dispatch = useDispatch();
+  const data = useSelector((state) => state.cultures.cultures);
+
+  useEffect(() => {
+    dispatch(fetchCelebrateCulturesRequest(page));
+  }, [dispatch, page]);
+  // Append new data to existing posts
+  useEffect(() => {
+    if (data.length === 0) {
+      setHasMore(false); // ✅ Stops loading when no more data
+    } else {
+      setHasMore(true);
+      setPosts((prev) => {
+        return [...prev, ...data];
+      });
+    }
+  }, [data]);
+
+  // Load next page when user scrolls to the bottom
+  useEffect(() => {
+    console.log(inView, hasMore)
+    if (inView && hasMore) {
+      console.log(page)
+      setPage((prev) => prev + 1);
+    }
+  }, [inView, hasMore]);
+
   return (
     <div>
       <div className="w-screen h-auto mb-16  font-montserrat">
@@ -19,8 +51,8 @@ function Info({ data }) {
         />
       </div>
       <div className='px-8 sm:px-24 lg:px-48 2xl:px-64 flex flex-col gap-4 '>
-        {data.map(item =>
-          <div>
+        {posts.map((item, index) =>
+          <div key={index}>
             <div className='relative'>
               <Image
                 src={item.photo}
@@ -121,7 +153,7 @@ function Info({ data }) {
             </div>
 
           </div>)}
-        <hr />
+        <div ref={ref}></div>
       </div>
     </div>
 
