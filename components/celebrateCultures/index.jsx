@@ -5,12 +5,14 @@ import CelebrateReadMoreButton from "../reusable/CelebrateReadMoreButton";
 import { useInView } from "react-intersection-observer";
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchCelebrateCulturesRequest } from '@/actions/celebrateculture';
+import { useRouter } from "next/router";
 
 function Info({ }) {
   const [posts, setPosts] = useState([]);
   const { ref, inView } = useInView({ threshold: 1 });
   const [hasMore, setHasMore] = useState(true);
   const [page, setPage] = useState(1);
+  const router = useRouter();
   const dispatch = useDispatch();
   const data = useSelector((state) => state.cultures.cultures);
 
@@ -37,6 +39,31 @@ function Info({ }) {
       setPage((prev) => prev + 1);
     }
   }, [inView, hasMore]);
+
+  const handleShare = (item) => {
+    const shareData = {
+      title: item.title, // Blog post title
+      text: item.excerpt.substring(0, 100) + '...', // Short description of the blog post
+      url: window.location.href, // Current page URL
+    };
+
+    // Check if the Web Share API is supported
+    if (navigator.share) {
+      navigator.share(shareData)
+        .then(() => console.log('Shared successfully'))
+        .catch((error) => console.error('Error sharing:', error));
+    } else {
+      // Fallback for browsers that don't support the Web Share API
+      const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareData.url)}`;
+      const twitterUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareData.title)}&url=${encodeURIComponent(shareData.url)}`;
+      const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareData.url)}`;
+
+      // Open sharing options in new windows
+      window.open(facebookUrl, '_blank');
+      window.open(twitterUrl, '_blank');
+      window.open(linkedinUrl, '_blank');
+    }
+  };
 
   return (
     <div>
@@ -117,7 +144,7 @@ function Info({ }) {
                     backgroundColor={"#A5F632"}
                     borderColor={"#A5F632"}
                     color1="black"
-                    onClick={() => router.push(`/celebrate-culture`)}
+                    onClick={() => router.push(`/celebrate-culture/${item.slug}`)}
                   />
                 </div>
                 <div className='flex sm:gap-1 lg:gap-2'>
@@ -146,7 +173,8 @@ function Info({ }) {
                     backgroundColor={"#000000"}
                     borderColor={"#000000"}
                     color1="white"
-                    onClick={() => router.push(`/celebrate-culture`)}
+                    onClick={() => handleShare(item)}
+                  // onClick={() => router.push(`/celebrate-culture`)}
                   />
                 </div>
               </div>

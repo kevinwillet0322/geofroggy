@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { fetchJobDetailRequest } from "@/actions/job";
 import { useRouter } from "next/router";
 import { fetchJobResultsRequest } from '@/actions/job'
+
 export default function Home() {
   const router = useRouter();
   const job = useSelector((state) => state.job.job);

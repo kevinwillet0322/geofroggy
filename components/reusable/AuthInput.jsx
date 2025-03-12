@@ -12,6 +12,8 @@ function Input({
     inputHeight = 12,
     onChange,
     border = true,
+    error = false,
+    errorText = 'this field is required',
     startIcon,
     endIcon
 }) {
@@ -79,6 +81,7 @@ function Input({
                     </span>
                 )}
             </div>
+            {error && <div className='text-[#FF0000]'>{errorText}</div>}
         </div>
     );
 }
