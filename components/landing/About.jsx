@@ -87,6 +87,7 @@ function AboutUs({ }) {
             title={"Read More"}
             backgroundColor={"#8CC63E"}
             color1="white"
+            onClick={() => router.push('/aboutus')}
           />
         </div>
       </div>

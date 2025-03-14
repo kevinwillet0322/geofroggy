@@ -40,31 +40,35 @@ function TextArea({
                         {startIcon}
                     </span>
                 )}
-                <textarea
-                    type={type == 'password' ? isPasswordVisible ? 'text' : 'password' : type}
-                    id={id}
-                    name={name}
-                    className={`block w-full px-4 py-2 text-base text-black transition-all duration-200
+                <div className='relative'>
+                    <textarea
+                        type={type == 'password' ? isPasswordVisible ? 'text' : 'password' : type}
+                        id={id}
+                        name={name}
+                        className={`block w-full px-4 py-2 text-base text-black transition-all duration-200
                 ${isFocused ? 'bg-white' : 'bg-white'}
                 border-l-8 border-t border-r border-b focus:outline-none ${startIcon ? 'pl-10' : 'pl-3'} ${endIcon ? 'pr-10' : 'pr-3'
-                        }`}
-                    placeholder={placeholder}
-                    onChange={onChange}
-                    onFocus={() => setIsFocused(true)}
-                    onBlur={() => setIsFocused(false)}
-                    style={{
-                        height: `${inputHeight * 0.25}rem`,
-                        borderRadius: '0px', // Sharp corners
-                    }}
-                />
+                            }`}
+                        placeholder={placeholder}
+                        onChange={onChange}
+                        onFocus={() => setIsFocused(true)}
+                        onBlur={() => setIsFocused(false)}
+                        style={{
+                            height: `${inputHeight * 0.25}rem`,
+                            borderRadius: '0px', // Sharp corners
+                        }}
+                    />
+                    {isFocused && (
+                        <div
+                            className="absolute top-0 left-0 h-full w-2 bg-[#003C6E]"
+                            style={{ borderRadius: '0px' }}
+                        />
+                    )}
+                </div>
+
 
                 {/* Left Border Highlight (Blue) */}
-                {isFocused && (
-                    <div
-                        className="absolute top-0 left-0 h-full w-2 bg-[#003C6E]"
-                        style={{ borderRadius: '0px' }}
-                    />
-                )}
+
                 {
                     type == 'password' && (<button
                         type="button"

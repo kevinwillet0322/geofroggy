@@ -5,6 +5,9 @@ import {
   FETCH_CELEBRATE_CULTURE_REQUEST,
   FETCH_CELEBRATE_CULTURE_SUCCESS,
   FETCH_CELEBRATE_CULTURE_FAILURE,
+  FETCH_CELEBRATE_COMMENTS_REQUEST,
+  FETCH_CELEBRATE_COMMENTS_SUCCESS,
+  FETCH_CELEBRATE_COMMENTS_FAILURE,
   POST_COMMENT_REQUEST,
   POST_COMMENT_SUCCESS,
   POST_COMMENT_FAILURE
@@ -36,6 +39,20 @@ export const fetchCelebrateCultureSuccess = (data) => ({
 
 export const fetchCelebrateCultureFailure = (error) => ({
   type: FETCH_CELEBRATE_CULTURE_FAILURE,
+  payload: error
+});
+export const fetchCelebrateCommentsRequest = (slug) => ({
+  type: FETCH_CELEBRATE_COMMENTS_REQUEST,
+  payload: slug
+});
+
+export const fetchCelebrateCommentsSuccess = (data) => ({
+  type: FETCH_CELEBRATE_COMMENTS_SUCCESS,
+  payload: data
+});
+
+export const fetchCelebrateCommentsFailure = (error) => ({
+  type: FETCH_CELEBRATE_COMMENTS_FAILURE,
   payload: error
 });
 export const postCommentRequest = (data) => ({

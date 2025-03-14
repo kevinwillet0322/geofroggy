@@ -12,6 +12,7 @@ import '@fontsource/inter'; // Defaults to 400 weight
 import '@fontsource/montserrat'; // Defaults to 400 weight
 import '@fontsource/lexend'; // Defaults to 400 weight
 import '@fontsource/montserrat-alternates';
+import AlertContainer from "@/components/AlertContainer";
 // Create a MUI theme instance
 const theme = createTheme({
   palette: {
@@ -46,6 +47,7 @@ export default function App({ Component, pageProps }) {
           <div className="bg-secondary-light dark:bg-primary-dark transition duration-300 font-inter">
             <DefaultLayout>
               {loading && <Loading />}
+              <AlertContainer />
               <Component {...pageProps} />
             </DefaultLayout>
           </div>

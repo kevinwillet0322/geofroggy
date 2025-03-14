@@ -5,6 +5,9 @@ import {
   FETCH_CELEBRATE_CULTURE_REQUEST,
   FETCH_CELEBRATE_CULTURE_SUCCESS,
   FETCH_CELEBRATE_CULTURE_FAILURE,
+  FETCH_CELEBRATE_COMMENTS_REQUEST,
+  FETCH_CELEBRATE_COMMENTS_SUCCESS,
+  FETCH_CELEBRATE_COMMENTS_FAILURE,
   POST_COMMENT_REQUEST,
   POST_COMMENT_SUCCESS,
   POST_COMMENT_FAILURE
@@ -14,6 +17,7 @@ const initialState = {
   loading: false,
   cultures: [],
   culture: {},
+  comments: [],
 };
 
 const celebrateCultureReducer = (state = initialState, action) => {
@@ -47,6 +51,23 @@ const celebrateCultureReducer = (state = initialState, action) => {
         culture: action.payload
       };
     case FETCH_CELEBRATE_CULTURE_FAILURE:
+      return {
+        ...state,
+        loading: false,
+        error: action.payload
+      };
+    case FETCH_CELEBRATE_COMMENTS_REQUEST:
+      return {
+        ...state,
+        loading: true
+      };
+    case FETCH_CELEBRATE_COMMENTS_SUCCESS:
+      return {
+        ...state,
+        loading: false,
+        comments: action.payload
+      };
+    case FETCH_CELEBRATE_COMMENTS_FAILURE:
       return {
         ...state,
         loading: false,

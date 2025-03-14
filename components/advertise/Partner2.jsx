@@ -23,7 +23,7 @@ function Partner2() {
         <div className="text-5xl sm:text-7xl font-semibold text-center">
           Let’s Talk
         </div>
-        <div className="text-white bg-[#8CC63E] text-lg font-semibold rounded-md px-8 py-4 text-center w-fit">
+        <div className="text-white bg-[#8CC63E] text-lg font-semibold rounded-md px-8 py-4 text-center w-fit cursor-pointer">
           Partner with us
         </div>
       </div>

@@ -10,6 +10,7 @@ import jobReducer from "./jobReducer";
 import newsReducer from "./newsReducer";
 import sponsorReducer from "./sponsorReducer";
 import advertiseReducer from "./advertiseReducer";
+import alertReducer from "./alertReducer";
 
 export default combineReducers({
   home: homeReducer,
@@ -22,5 +23,6 @@ export default combineReducers({
   user: userReducer,
   sponsor: sponsorReducer,
   advertise: advertiseReducer,
-  cultures: celebrateCultureReducer
+  cultures: celebrateCultureReducer,
+  alert: alertReducer
 });

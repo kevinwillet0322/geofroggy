@@ -2,65 +2,13 @@ import React, { useState, useEffect } from 'react'
 import Image from 'next/image'
 import CelebrateReadMoreButton from "../reusable/CelebrateReadMoreButton";
 import { FiArrowLeftCircle, FiArrowRightCircle, FiArrowRight } from 'react-icons/fi'
-import { postCommentRequest } from '@/actions/celebrateculture';
-import { useDispatch } from 'react-redux';
-import Input from '../reusable/AuthInput'
-import TextArea from '../reusable/AuthTextArea'
-import CheckBox from '../reusable/Checkbox';
 import { useRouter } from 'next/router'
+import CommentList from './comments';
 
-function CelebrateDetail({ data }) {
-  const dispatch = useDispatch()
+function CelebrateDetail({ data, comments }) {
   const router = useRouter()
-  const [comment, setComment] = useState({
-    comment: null,
-    cname: null,
-    email: null,
-    website: null
-  });
-  const [saveInfo, setSaveInfo] = useState(false); // State for the checkbox
 
-  // const culture = useSelector((state) => state.cultures.culture);
-  // const { slug } = router.query;
 
-  // useEffect(() => {
-  //   dispatch(fetchCelebrateCultureRequest(slug));
-  // }, [dispatch]);
-  useEffect(() => {
-    const savedName = localStorage.getItem('commenterName');
-    const savedEmail = localStorage.getItem('commenterEmail');
-    const savedWebsite = localStorage.getItem('commenterWebsite');
-    const savedSaveInfo = localStorage.getItem('saveUserInfo') === 'true';
-
-    if (savedName || savedEmail || savedWebsite) {
-      setComment({
-        ...comment,
-        cname: savedName || null,
-        email: savedEmail || null,
-        website: savedWebsite || null,
-      });
-      setSaveInfo(savedSaveInfo);
-    }
-  }, []);
-
-  const submitComment = () => {
-    // Save user details if the checkbox is checked
-    if (saveInfo) {
-      localStorage.setItem('commenterName', comment.cname);
-      localStorage.setItem('commenterEmail', comment.email);
-      localStorage.setItem('commenterWebsite', comment.website);
-      localStorage.setItem('saveUserInfo', 'true');
-    } else {
-      // Clear saved details if the checkbox is unchecked
-      localStorage.removeItem('commenterName');
-      localStorage.removeItem('commenterEmail');
-      localStorage.removeItem('commenterWebsite');
-      localStorage.removeItem('saveUserInfo');
-    }
-
-    // Submit the comment
-    dispatch(postCommentRequest({ comment: comment, slug: data.slug }));
-  };
 
   const handleShare = () => {
     const shareData = {
@@ -87,9 +35,7 @@ function CelebrateDetail({ data }) {
     }
   };
 
-  const onChange = (value, key) => {
-    setComment({ ...comment, [key]: value })
-  }
+
   const onNavigatePrev = () => {
     if (data.previous_slug)
       router.push(data.previous_slug)
@@ -159,15 +105,6 @@ function CelebrateDetail({ data }) {
             {data.content}
           </div>
           <div className='flex sm:flex-row flex-col sm:gap-0 gap-2 justify-between items-center'>
-            <div>
-              {/* <CelebrateReadMoreButton
-                  title={"READ MORE"}
-                  backgroundColor={"#A5F632"}
-                  borderColor={"#A5F632"}
-                  color1="black"
-                  onClick={() => router.push(`/celebrate-culture/${item.slug}`)}
-                /> */}
-            </div>
             <div className='flex sm:gap-1 lg:gap-2'>
               <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" className="cursor-pointer lg:h-auto sm:h-10 h-8" onClick={() => {
                 window.open(data.facebook)
@@ -215,59 +152,9 @@ function CelebrateDetail({ data }) {
           </div>
         </div>
         <div className='h-[1px] w-full bg-black'></div>
-        <div>
-
+        <div className=''>
+          <CommentList comments={comments} data={data} />
         </div>
-        <div>
-          <div className='font-bold text-lg mb-4'>Leave a Comment</div>
-          <div className='flex flex-col gap-2 lg:w-3/4'>
-            <TextArea
-              textColor="black"
-              opacity={false}
-              inputHeight={40}
-              error={comment.comment === null}
-              onChange={(e) => onChange(e, 'comment')}
-              placeholder={'Write Your Comment Here...'}
-            />
-            <Input
-              textColor="black"
-              opacity={false}
-              error={comment.cname === null}
-              onChange={(e) => onChange(e.target.value, 'cname')}
-              value={comment.cname || ''}
-              placeholder={'Your Full Name'}
-            />
-            <Input
-              textColor="black"
-              opacity={false}
-              error={comment.email === null}
-              onChange={(e) => onChange(e.target.value, 'email')}
-              value={comment.email || ''}
-              placeholder={'E-mail Address'}
-            />
-            <Input
-              textColor="black"
-              opacity={false}
-              error={null}
-              onChange={(e) => onChange(e.target.value, 'website')}
-              value={comment.website || ''}
-              placeholder={'Website'}
-            />
-            <CheckBox
-              color='black'
-              label='Save my name, email, and website in this browser for the next time I comment'
-              checked={saveInfo}
-              onChange={(e) => setSaveInfo(e.target.checked)}
-            />
-            <div className='bg-[#255B84] w-fit rounded-tr-2xl rounded-bl-2xl text-white px-5 py-3 cursor-pointer' onClick={submitComment}>
-              <div className='flex items-center gap-2'>
-                <div className='font-bold text-lg'>SUBMIT</div>
-                <FiArrowRight color={"white"} size={20} className='cursor-pointer' />
-              </div>
-            </div>
-          </div>
-        </div>
-
       </div>
     </div>
   )
