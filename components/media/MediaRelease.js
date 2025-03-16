@@ -136,7 +136,7 @@ const MediaRelease = ({ data, coverData, loading }) => {
                         {data.map((item) => (
                             <div key={item.id} className="pb-4 px-2">
                                 <Link
-                                    href={'#'}
+                                    href={`/media/${item.slug}`}
                                     className="block group"
                                 >
                                     <div className="relative h-[235px] rounded-lg overflow-hidden">

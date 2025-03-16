@@ -60,7 +60,7 @@ const NewsWorthy = ({ data, loading, hasMore, onLoadMore }) => {
                 {data.map((item) => (
                     <Link
                         key={item.id}
-                        href={'#'}
+                        href={`/media/${item.slug}`}
                         className="group"
                     >
                         <div className="bg-white rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow">
