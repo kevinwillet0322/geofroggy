@@ -272,7 +272,7 @@ export const fetchCelebrateCultureData = async (index) => {
 };
 export const postCommentData = async (data) => {
   const res = await axios.post(
-    `https://geofroggy.com/wp-json/gfrog/v1/celebrate-culture-comment-post/receive-callback`, data.comment
+    `https://geofroggy.com/wp-json/gfrog/v1/celebrate-culture-comment-post/receive-callback`, data
   );
   return res.data;
 };

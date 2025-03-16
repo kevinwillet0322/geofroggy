@@ -118,7 +118,7 @@ const CommentList = ({ comments, data }) => {
     }
 
     // Dispatch Comment
-    dispatch(postCommentRequest({ comment: comment, post_slug: data.slug }));
+    dispatch(postCommentRequest({ ...comment, post_slug: data.slug }));
 
     // Reset after submitting
     setReplyingTo(null);

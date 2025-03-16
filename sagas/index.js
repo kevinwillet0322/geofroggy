@@ -10,6 +10,8 @@ import { userSaga } from "./user";
 import { sponsorSaga } from "./sponsor";
 import { advertiseSaga } from "./advertise";
 import { culturesSaga } from "./cultures";
+import { mediaSaga } from "./media";
+
 export default function* rootSaga() {
   yield all([
     homeSaga(),
@@ -22,6 +24,7 @@ export default function* rootSaga() {
     userSaga(),
     sponsorSaga(),
     advertiseSaga(),
-    culturesSaga()
+    culturesSaga(),
+    mediaSaga()
   ]);
 }

@@ -11,6 +11,7 @@ import newsReducer from "./newsReducer";
 import sponsorReducer from "./sponsorReducer";
 import advertiseReducer from "./advertiseReducer";
 import alertReducer from "./alertReducer";
+import mediaReducer from "./mediaReducer";
 
 export default combineReducers({
   home: homeReducer,
@@ -24,5 +25,6 @@ export default combineReducers({
   sponsor: sponsorReducer,
   advertise: advertiseReducer,
   cultures: celebrateCultureReducer,
-  alert: alertReducer
+  alert: alertReducer,
+  media: mediaReducer
 });

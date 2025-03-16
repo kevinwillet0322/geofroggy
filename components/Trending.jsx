@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchTrendsRequest } from "@/actions/news";
-import rightIcon from "../public/images/news/chevron-right-normal.png";
+import rightIcon from "../public/images/carbon_arrow-down.png";
 import Image from "next/image";
 
 function Trending({ }) {
@@ -21,22 +21,40 @@ function Trending({ }) {
   };
 
   return (
-    <>
-      <div className="text-sm 2xl:text-base text-[#C4CCD5]">TRENDING NOW</div>
+    <div className="flex flex-col gap-2 font-montserrat">
+      <h2 className={`font-bold text-2xl mb-6`}>
+        Trending Now
+      </h2>
+      <div className='h-2 w-full flex gap-2'>
+        <div
+          className='h-2 w-[20%] sm:w-[15%] lg:w-[10%] bg-[#90C745] pl-2'
+          style={{
+            clipPath: 'polygon(0 0, 100% 0, 95% 100%, 0 100%)'
+          }}
+        >
+        </div>
+        <div className='flex-1 flex flex-col justify-between'>
+          <div className='w-full flex flex-end pl-2'>
+            <div className='h-[1px] w-full bg-[#D9D9D9] justify-end'>
+            </div>
+          </div>
+          <div className='h-[1px] w-full bg-[#D9D9D9]'></div>
+        </div>
+      </div>
       {trends.map((item) => (
-        <div className="flex  justify-between items-center">
+        <div className="flex  justify-between items-center px-1 py-2">
           <div className="flex gap-4">
-            <div className="flex items-center min-w-[50px] min-h-[50px]">
+            <div className="flex items-center min-w-[80px] min-h-[80px]">
               <Image
                 src={item.news_image}
-                className="w-[50px] h-[50px] rounded-lg"
-                width={50}
-                height={50}
+                className="w-[80px] h-[80px] rounded-lg"
+                width={100}
+                height={100}
               />
             </div>
 
-            <div className="flex flex-col justify-between">
-              <div className="text-sm font-semibold cursor-pointer line-clamp-2">
+            <div className="flex flex-col justify-between py-2">
+              <div className="text-base font-semibold cursor-pointer line-clamp-2">
                 {item.news_title}
               </div>
               <div className="text-xs">{diffTime(item.created_at)}</div>
@@ -50,7 +68,7 @@ function Trending({ }) {
           />
         </div>
       ))}
-    </>
+    </div>
   );
 }
 

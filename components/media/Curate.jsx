@@ -5,7 +5,7 @@ import { fetchDonateRequest } from '@/actions/donate'
 import image1 from '../../public/images/media/image1.png'
 import Image from 'next/image'
 
-function Curate () {
+function Curate() {
   const [amount, setAmount] = useState('')
   const [payment, setPayment] = useState('Debit/Credit Card')
   const data = ['All', 'Mountains', 'Beaches', 'Rain']
