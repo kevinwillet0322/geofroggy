@@ -86,8 +86,8 @@ function AppFooter() {
                 Legal
               </div>
               <div className="mt-4 pl-16">
-                <div>Community Guidelines</div>
-                <div>Terms of Use</div>
+                <div><Link href='/community-guidelines'>Community Guidelines</Link></div>
+                <div><Link href='/terms-of-use'>Terms of Use</Link></div>
                 <div><Link href='/privacy-policy'>Privacy Policy</Link></div>
                 <div><Link href='/faq'>FAQs</Link></div>
               </div>
