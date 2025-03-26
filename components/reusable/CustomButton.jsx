@@ -17,9 +17,8 @@ function CustomButton({
 }) {
   return (
     <button
-      className={`${size} font-general-medium ${py} hover:bg-indigo-600 text-white shadow-sm rounded-${rounded} ${px} duration-300 ${
-        blur ? "backdrop-blur-md" : ""
-      } w-${width} text-center h-${height} flex items-center justify-center `}
+      className={`${size} font-general-medium ${py} hover:bg-indigo-600 text-white shadow-sm rounded-${rounded} ${px} duration-300 ${blur ? "backdrop-blur-md" : ""
+        } w-${width} text-center h-${height} flex items-center justify-center `}
       style={{ backgroundColor: bgColor, color: color }}
       aria-label="Join Us Button"
       onClick={click}

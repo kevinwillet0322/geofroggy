@@ -102,7 +102,7 @@ const MediaRelease = ({ data, coverData, loading }) => {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 {/* Large Featured Release */}
                 <Link href={'#'} className="group">
-                    <div className="relative h-96 lg:h-[500px] rounded-lg overflow-hidden">
+                    <div className="relative h-96 lg:h-[700px] rounded-lg overflow-hidden">
                         <Image
                             src={coverData.photo}
                             alt={coverData.title}
@@ -131,7 +131,7 @@ const MediaRelease = ({ data, coverData, loading }) => {
                 </Link>
 
                 {/* Carousel for Smaller Release Items */}
-                <div className="lg:h-[500px] sm:px-0">
+                <div className="lg:h-[700px] sm:px-0">
                     <Slider {...settings}>
                         {data.map((item) => (
                             <div key={item.id} className="pb-4 px-2">
@@ -139,7 +139,7 @@ const MediaRelease = ({ data, coverData, loading }) => {
                                     href={`/media/${item.slug}`}
                                     className="block group"
                                 >
-                                    <div className="relative h-[235px] rounded-lg overflow-hidden">
+                                    <div className="relative h-[340px] rounded-lg overflow-hidden">
                                         <Image
                                             src={item.photo}
                                             alt={item.title}

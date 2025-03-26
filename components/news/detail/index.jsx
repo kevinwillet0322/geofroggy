@@ -87,7 +87,7 @@ function NewsDetail({ data }) {
                 height={50}
               />
             </div>
-            <button className="bg-custom-bg-primary py-2 px-4 w-fit rounded-lg cursor-pointer">
+            {/* <button className="bg-custom-bg-primary py-2 px-4 w-fit rounded-lg cursor-pointer">
               <Image
                 src={attachments}
                 className="w-[16px] h-[16px] rounded-lg inline mr-1"
@@ -95,7 +95,7 @@ function NewsDetail({ data }) {
                 height={16}
               />
               Copy Link
-            </button>
+            </button> */}
           </div>
           <div className="flex flex-col p-4 2xl:p-8 gap-4 2xl:gap-8 bg-white rounded-lg">
             <Trending />

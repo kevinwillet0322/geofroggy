@@ -1,10 +1,12 @@
 import React, { useEffect } from "react";
+import { useRouter } from "next/router";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchTrendsRequest } from "@/actions/news";
 import rightIcon from "../public/images/carbon_arrow-down.png";
 import Image from "next/image";
 
 function Trending({ }) {
+  const router = useRouter();
   const trends = useSelector((state) => state.news.trends);
   const dispatch = useDispatch();
 
@@ -54,7 +56,7 @@ function Trending({ }) {
             </div>
 
             <div className="flex flex-col justify-between py-2">
-              <div className="text-base font-semibold cursor-pointer line-clamp-2">
+              <div className="text-base font-semibold cursor-pointer line-clamp-2" onClick={() => router.push(`/news/${item.slug}`)}>
                 {item.news_title}
               </div>
               <div className="text-xs">{diffTime(item.created_at)}</div>
